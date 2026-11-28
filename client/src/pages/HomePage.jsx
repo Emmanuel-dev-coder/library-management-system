@@ -1,12 +1,13 @@
-import { useState, useEffect } from 'react';
-import BookGrid from '../components/BookGrid.jsx';
-import SearchBar from '../components/SearchBar.jsx';
+import { useState, useEffect } from "react";
+import BookGrid from "../components/BookGrid.jsx";
+import SearchBar from "../components/SearchBar.jsx";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 export default function HomePage() {
-  const [genreId, setGenreId] = useState('');
-  const [search, setSearch] = useState('');
+  const [genreId, setGenreId] = useState("");
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("");
   const [genres, setGenres] = useState([]);
 
   useEffect(() => {
@@ -34,9 +35,14 @@ export default function HomePage() {
             </option>
           ))}
         </select>
+        <select value={sort} onChange={(e) => setSort(e.target.value)}>
+          <option value="">Sort by...</option>
+          <option value="title">Title (A-Z)</option>
+          <option value="author">Author (A-Z)</option>
+        </select>
       </div>
 
-      <BookGrid genreId={genreId} search={search} />
+      <BookGrid genreId={genreId} search={search} sort={sort} />                  
     </main>
   );
 }
